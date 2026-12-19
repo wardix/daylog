@@ -33,6 +33,7 @@ export function SearchHistoryPage({ mode }: { mode: "search" | "history" }) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [results, setResults] = useState<SearchHit[]>([]);
+  const [useSemantic, setUseSemantic] = useState(false);
 
   const [question, setQuestion] = useState("");
   const [qaResult, setQaResult] = useState<AiQaResult | null>(null);
@@ -40,6 +41,19 @@ export function SearchHistoryPage({ mode }: { mode: "search" | "history" }) {
 
   async function handleSearch(e: FormEvent) {
     e.preventDefault();
+    if (useSemantic) {
+      const res = await fetch("/api/v1/search/semantic", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ query, limit: 20 }),
+      });
+      if (res.ok) {
+        const data = (await res.json()) as { items?: SearchHit[] };
+        setResults(data.items ?? []);
+      }
+      return;
+    }
     const params = new URLSearchParams();
     if (query) params.set("q", query);
     if (from) params.set("from", from);
@@ -122,6 +136,14 @@ export function SearchHistoryPage({ mode }: { mode: "search" | "history" }) {
               value={to}
               onChange={(e) => setTo(e.target.value)}
             />
+            <label>
+              <input
+                type="checkbox"
+                checked={useSemantic}
+                onChange={(e) => setUseSemantic(e.target.checked)}
+              />{" "}
+              Pencarian Semantik (Hybrid)
+            </label>
             <button type="submit" className="btn-primary">
               Cari
             </button>
