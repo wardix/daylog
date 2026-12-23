@@ -54,7 +54,7 @@ tower-http = { version = "0.6", features = ["trace", "cors", "limit", "request-i
 governor = "0.8"
 tower_governor = "0.6"
 tower-sessions = "0.13"
-tower-sessions-sqlx-store = { version = "0.14", features = ["postgres"] }
+tower-sessions-sqlx-store = { version = "0.16", features = ["postgres"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
 utoipa = { version = "5", features = ["axum_extras", "chrono", "uuid"] }
