@@ -48,7 +48,7 @@ sqlx = { version = "0.8", default-features = false, features = [
 thiserror = "2.0"
 time = "0.3"
 tokio = { version = "1.42", features = ["macros", "rt-multi-thread", "signal"] }
-totp-rs = { version = "5.6", features = ["gen_secret", "otpauth"] }
+totp-rs = { version = "6.0", features = ["gen_secret", "otpauth"] }
 tower = "0.5"
 tower-http = { version = "0.6", features = ["trace", "cors", "limit", "request-id", "propagate-header", "compression-gzip"] }
 governor = "0.8"
